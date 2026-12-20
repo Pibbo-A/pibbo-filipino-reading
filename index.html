@@ -40,7 +40,7 @@ button{touch-action:manipulation}
 .stage h2{font-family:var(--hfont);font-weight:800;font-size:24px;line-height:1.15;margin:0;color:var(--head)}
 .tag{font-family:var(--bfont);font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:999px;color:#1F1A3D}
 .tag.ll{background:var(--peach)}.tag.ep{background:var(--mint)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
 .lvl{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;font:inherit;color:#1F1A3D;background:#FFFFFF;border:2px solid var(--line);border-left-width:8px;border-radius:24px;padding:16px 18px;cursor:pointer;min-height:132px;transition:transform .12s,border-color .12s,box-shadow .12s}
 .lvl.ll{border-left-color:var(--peach)}.lvl.ep{border-left-color:var(--mint)}
 .lvl:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
@@ -153,7 +153,14 @@ footer.foot b{font-family:var(--hfont);font-weight:800;color:var(--head)}
 .opt.faded{opacity:.25}
 .opt.glow{border-color:var(--violet);box-shadow:0 0 0 4px var(--lilac);animation:pulse 1s ease-in-out infinite}
 .shake{animation:shake .35s}
-.built{min-height:66px;font-size:clamp(32px,7vw,46px);font-weight:500;letter-spacing:.05em;margin:6px 0;color:var(--mint-deep)}
+.built{display:flex;justify-content:center;gap:8px;margin:8px 0 14px}
+.slot{min-width:72px;min-height:64px;padding:4px 10px;border:3px dashed var(--lilac);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:clamp(28px,6vw,38px);font-weight:500;color:var(--mint-deep)}
+.slot.on{border-style:solid;border-color:var(--mint);background:#E3F8F1}
+.word .blank.filled{min-width:0;border-bottom-color:transparent}
+.opts.list{grid-template-columns:1fr}
+.opts.list .opt{text-align:left;padding:12px 44px 12px 18px;min-height:64px}
+.answers .nextbtn{margin-top:12px;width:100%}
+@media (min-width:600px){.answers .nextbtn{width:auto}}
 .helper{display:flex;align-items:flex-end;gap:12px;margin-top:16px;padding-top:14px;border-top:2px dashed var(--line)}
 .helper img{flex:none;width:clamp(58px,11vw,76px);height:auto;transition:transform .25s}
 .helper img.bounce{animation:hop .5s}
@@ -221,7 +228,7 @@ var GEN=[
  function(){return sh(PHRASE).slice(0,10).map(function(v){return {kind:"choice",text:v[0],q:"Alin ang tamang larawan?",ans:v[1],opts:[v[1]].concat(v[2]),pics:true,tip:"Hanapin muna ang salitang nagsasabi ng <b>kulay</b> o <b>bilang</b>. Iyan ang susi!"}})},
  function(){var a=sh(SENT_PIC).slice(0,6).map(function(v){return {kind:"choice",sent:v[0],q:"Alin ang larawan?",ans:v[1],opts:[v[1]].concat(v[2]),pics:true,tip:"Hanapin ang salitang nagsasabi ng <b>ginagawa</b>. Ano ang nangyayari?"}});
   var b=sh(SENT_TF).slice(0,4).map(function(v){return {kind:"choice",sent:v[0],q:"Tama o mali?",ans:v[1]?"Tama":"Mali",opts:["Tama","Mali"],keep:true,small:true,noelim:true,tip:"Basahin ulit nang dahan-dahan. Nangyayari ba ito sa totoong buhay?"}});return sh(a.concat(b))},
- function(){var s=STORIES[Math.floor(Math.random()*STORIES.length)];return s.q.map(function(v){return {kind:"choice",story:s,q:v[0],ans:v[1],opts:[v[1]].concat(v[2]),small:true,tip:"Balikan ang kuwento. Nakaguhit na ang pangungusap na may sagot."}})}
+ function(){var s=STORIES[Math.floor(Math.random()*STORIES.length)];return s.q.map(function(v){return {kind:"choice",story:s,q:v[0],ans:v[1],opts:[v[1]].concat(v[2]),small:true,tip:"Balikan ang kuwento. Kinulayan ko ang pangungusap na may sagot."}})}
 ];
 var LV=[["Antas 1 · Mga patinig","ll"],["Antas 2 · Unang titik","ll"],["Antas 3 · Unang pantig","ll"],["Antas 4 · Buuin ang salita","ep"],["Antas 5 · Basahin at piliin","ep"],["Antas 6 · Mga parirala","ep"],["Antas 7 · Mga pangungusap","ep"],["Antas 8 · Maikling kuwento","ep"]];
 var STAGE={ll:"Little Learners · Kinder",ep:"Early Primary"};
@@ -270,12 +277,15 @@ $("resetBtn").onclick=function(){if(confirm("Clear all stars on this device?")){
 var cur=-1,items=[],idx=0,solo=0,helped=false,hintStep=0,pib=null;
 function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
 function txt(tag,cls,t){var e=document.createElement(tag);if(cls)e.className=cls;e.textContent=t;return e}
-function show(game){document.querySelector("header").style.display=game?"none":"";$("home").style.display=game?"none":"";$("save").style.display=game?"none":"";$("foot").style.display=game?"none":"";$("game").style.display=game?"block":"none";window.scrollTo(0,0)}
+function show(game){document.querySelector("header").style.display=game?"none":"";$("home").style.display=game?"none":"";$("save").style.display=game?"none":"";$("foot").style.display=game?"none":"";$("game").style.display=game?"block":"none";if(game)window.scrollTo(0,0)}
+var inGame=false;
+function enterGame(){if(!inGame){inGame=true;try{history.pushState({pibbo:"game"},"")}catch(e){}}}
+window.addEventListener("popstate",function(){if(inGame){inGame=false;leave()}});
 function pose(p){if(!pib)return;pib.src=POSE[p];pib.classList.remove("bounce");void pib.offsetWidth;pib.classList.add("bounce")}
-function start(l){cur=l;items=GEN[l]();idx=0;solo=0;$("ltitle").textContent=LV[l][0];var tg=$("ltag");tg.className="tag "+LV[l][1];tg.textContent=l<3?STAGE.ll:STAGE.ep+(l<6?" · Grade 1":" · Grade 2");show(true);next()}
+function start(l){cur=l;items=GEN[l]();idx=0;solo=0;$("ltitle").textContent=LV[l][0];var tg=$("ltag");tg.className="tag "+LV[l][1];tg.textContent=l<3?STAGE.ll:STAGE.ep+(l<6?" · Grade 1":" · Grade 2");show(true);enterGame();next()}
 function next(){helped=false;hintStep=0;var it=items[idx];
  $("count").textContent=(idx+1)+"/"+items.length;$("barFill").style.width=(idx/items.length*100)+"%";
- var st=$("stage");st.innerHTML="";var c=el("div","qcard");st.appendChild(c);var g=el("div","qgrid");c.appendChild(g);
+ var st=$("stage");st.innerHTML="";window.scrollTo(0,0);var c=el("div","qcard");st.appendChild(c);var g=el("div","qgrid");c.appendChild(g);
  var p=el("div","prompt");g.appendChild(p);var a=el("div","answers");g.appendChild(a);
  if(it.story){p.appendChild(txt("div","stitle",it.story.t));var ps=el("div","passage");ps.textContent=it.story.p;p.appendChild(ps);it._ps=ps}
  if(it.pic)p.appendChild(txt("div","pic",it.pic));
@@ -285,33 +295,34 @@ function next(){helped=false;hintStep=0;var it=items[idx];
  var spk=it.word||it.text||it.sent||(it.syl?it.syl.join(""):"")||"";
  if(voice&&spk){var sp=el("button","btn outline speak","🔈 Pakinggan");sp.type="button";sp.style.display="inline-flex";sp.onclick=function(){say(spk)};p.appendChild(sp)}
  var fb=el("div","fb");fb.setAttribute("role","status");
- if(it.kind==="build"){a.appendChild(txt("div","q","Buuin ang salita"));var bt=txt("div","built","\u00a0");a.appendChild(bt);var o=el("div","opts");a.appendChild(o);it._got=0;it._o=o;
-  sh(it.syl.map(function(s,i){return {s:s,i:i}})).forEach(function(t){var bb=txt("button","opt small",t.s);bb.type="button";bb._s=t.s;bb.onclick=function(){if(bb.disabled)return;
-   if(it.syl[it._got]===t.s){bb.disabled=true;bb.classList.remove("glow");bb.classList.add("right");SFX.place(it._got);it._got++;bt.textContent=it.syl.slice(0,it._got).join("");if(it._got===it.syl.length)done(c,fb)}
+ if(it.kind==="build"){a.appendChild(txt("div","q","Buuin ang salita"));var bt=el("div","built");var slots=it.syl.map(function(){var s=el("div","slot");bt.appendChild(s);return s});a.appendChild(bt);var o=el("div","opts");a.appendChild(o);it._got=0;it._o=o;
+  var order=it.syl.map(function(s,i){return {s:s,i:i}});var mix=sh(order);for(var tries=0;tries<6&&mix.every(function(m,i){return m.i===i});tries++)mix=sh(order);
+  mix.forEach(function(t){var bb=txt("button","opt",t.s);bb.type="button";bb._s=t.s;bb.onclick=function(){if(bb.disabled)return;
+   if(it.syl[it._got]===t.s){bb.disabled=true;bb.classList.remove("glow");bb.classList.add("right");SFX.place(it._got);slots[it._got].textContent=t.s;slots[it._got].classList.add("on");it._got++;fb.textContent="";fb.className="fb";if(it._got===it.syl.length)done(c,fb)}
    else{helped=true;SFX.almost();bb.classList.remove("shake");void bb.offsetWidth;bb.classList.add("shake");say1(fb,false);pose("trying");autoTip(c)}};o.appendChild(bb)})}
- else{a.appendChild(txt("div","q",it.q));var o2=el("div","opts"+(it.opts.length===2?" two":""));a.appendChild(o2);it._o=o2;var opts=it.keep?it.opts:sh(it.opts);
+ else{a.appendChild(txt("div","q",it.q));var o2=el("div","opts"+(it.opts.length===2?" two":(it.small&&!it.pics?" list":"")));a.appendChild(o2);it._o=o2;var opts=it.keep?it.opts:sh(it.opts);
   opts.forEach(function(op){var bb=txt("button","opt"+(it.pics?" picopt":"")+(it.small?" small":""),op);bb.type="button";bb._v=op;bb.onclick=function(){if(bb.disabled)return;
-   if(op===it.ans){bb.classList.add("right");o2.querySelectorAll("button").forEach(function(x){x.disabled=true});if(it._blank)it._blank.textContent=it.lower?op:cap(op.toLowerCase());done(c,fb)}
+   if(op===it.ans){bb.classList.add("right");o2.querySelectorAll("button").forEach(function(x){x.disabled=true});if(it._blank){it._blank.textContent=it.lower?op:cap(op.toLowerCase());it._blank.classList.add("filled")}done(c,fb)}
    else{helped=true;bb.disabled=true;bb.classList.add("wrong");SFX.almost();say1(fb,false);pose("trying");autoTip(c)}};o2.appendChild(bb)})}
  a.appendChild(fb);
  var h=el("div","helper");pib=document.createElement("img");pib.src=POSE.curious;pib.alt="Pibby";pib.width=76;pib.height=109;h.appendChild(pib);
  var side=el("div","side");var tip=el("div","tip");tip.setAttribute("role","status");side.appendChild(tip);
  var hb=el("button","btn coral","🐰 Tulong ni Pibby");hb.type="button";hb.onclick=function(){giveHint(c)};side.appendChild(hb);
- var nb=el("button","btn nextbtn",idx+1<items.length?"Susunod →":"Tingnan ang bituin ★");nb.type="button";nb.onclick=function(){SFX.tap();idx++;if(idx<items.length)next();else finish()};side.appendChild(nb);
+ var nb=el("button","btn nextbtn",idx+1<items.length?"Susunod →":"Tingnan ang bituin ★");nb.type="button";nb.onclick=function(){SFX.tap();idx++;if(idx<items.length)next();else finish()};a.appendChild(nb);
  h.appendChild(side);c.appendChild(h);c._tip=tip;c._hb=hb;c._nb=nb}
 function say1(fb,ok){fb.className="fb "+(ok?"ok":"no");var arr=ok?PRAISE:ALMOST;fb.textContent=(ok?"✓ ":"")+arr[Math.floor(Math.random()*arr.length)]}
 function autoTip(c){if(hintStep===0)giveHint(c,true)}
-function giveHint(c,auto){var it=items[idx];helped=true;hintStep++;SFX.hint();pose("curious");var tip=c._tip;tip.style.display="block";
+function giveHint(c,auto){var it=items[idx];helped=true;hintStep++;SFX.hint();pose(auto?"trying":"curious");var tip=c._tip;tip.style.display="block";
  if(hintStep===1){tip.innerHTML="<b>Tip ni Pibby:</b> "+it.tip;if(it.word)say(it.word);
-  if(it.story&&it._ps){var sents=it.story.p.match(/[^.]+\./g)||[it.story.p];var key=it.ans.replace(/^(si|sa) /,"").toLowerCase();var html="";sents.forEach(function(s){var safe=s.replace(/&/g,"&amp;").replace(/</g,"&lt;");html+=s.toLowerCase().indexOf(key)>=0?"<mark>"+safe+"</mark>":safe});it._ps.innerHTML=html}}
+  if(it.story&&it._ps){var sents=it.story.p.match(/[^.]+\./g)||[it.story.p];var key=it.ans.replace(/^(si|sa) /,"").toLowerCase();var html="";sents.forEach(function(s){var safe=s.replace(/&/g,"&amp;").replace(/</g,"&lt;");var lead=safe.match(/^\s*/)[0];html+=s.toLowerCase().indexOf(key)>=0?lead+"<mark>"+safe.trim()+"</mark>":safe});it._ps.innerHTML=html}}
  else{
   if(it.kind==="build"){var btns=it._o.querySelectorAll("button");for(var i=0;i<btns.length;i++){if(!btns[i].disabled&&btns[i]._s===it.syl[it._got]){btns[i].classList.add("glow");break}}tip.innerHTML="<b>Tip ni Pibby:</b> Ito ang susunod na pantig. Kumikislap ito!"}
   else if(!it.noelim){var wrong=[].filter.call(it._o.querySelectorAll("button"),function(b){return !b.disabled&&b._v!==it.ans});if(wrong.length>1){var w=wrong[Math.floor(Math.random()*wrong.length)];w.disabled=true;w.classList.add("faded");tip.innerHTML="<b>Tip ni Pibby:</b> Tinanggal ko ang isang maling sagot. Kaya mo 'yan!"}else tip.innerHTML="<b>Tip ni Pibby:</b> Isa na lang ang natitira. Ikaw na ang pumili!";}
   else tip.innerHTML="<b>Tip ni Pibby:</b> Isipin mo ang nakita mo sa bahay o sa labas. Totoo ba ito?";
-  if(hintStep>=2)c._hb.style.display="none"}}
+  if(hintStep>=2&&it.kind!=="build")c._hb.style.display="none"}}
 function done(c,fb){if(!helped)solo++;SFX.right();say1(fb,true);pose("happy");var it=items[idx];if(it.word)setTimeout(function(){say(it.word)},350);
- c._hb.style.display="none";c._nb.style.display="inline-flex";setTimeout(function(){try{c._nb.focus({preventScroll:false});c._nb.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}},50)}
-function finish(){$("barFill").style.width="100%";var tot=items.length,p=solo/tot,s=p>=1?3:p>=.8?2:p>=.6?1:0;var best=s>stars[cur];if(best){stars[cur]=s;save()}
+ c._hb.style.display="none";c._tip.style.display="none";c._nb.style.display="inline-flex";setTimeout(function(){try{c._nb.focus({preventScroll:false});c._nb.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}},50)}
+function finish(){$("barFill").style.width="100%";var tot=items.length,p=solo/tot,s=solo===tot?3:(solo>=tot-1||p>=.8)?2:p>=.6?1:0;var best=s>stars[cur];if(best){stars[cur]=s;save()}
  var st=$("stage");st.innerHTML="";var c=el("div","qcard end");st.appendChild(c);
  var im=document.createElement("img");im.src=s===3?POSE.wow:s>=1?POSE.proud:POSE.trying;im.alt="Pibby";c.appendChild(im);
  var bs=el("div","bigstars");bs.setAttribute("aria-label",s+" of 3 stars");c.appendChild(bs);
@@ -323,7 +334,8 @@ function finish(){$("barFill").style.width="100%";var tot=items.length,p=solo/to
  var a=txt("button","btn coral","Ulitin");a.type="button";a.onclick=function(){SFX.tap();start(cur)};r.appendChild(a);
  if(cur<7){var b=txt("button","btn","Susunod na antas");b.type="button";b.onclick=function(){SFX.tap();start(cur+1)};r.appendChild(b)}
  var h=txt("button","btn outline","Lahat ng antas");h.type="button";h.onclick=home;r.appendChild(h)}
-function home(){SFX.tap();if("speechSynthesis" in window)speechSynthesis.cancel();show(false);render()}
+function leave(){if("speechSynthesis" in window)speechSynthesis.cancel();show(false);render();var card=document.querySelector('.lvl[data-level="'+cur+'"]');if(card){card.scrollIntoView({block:"center"});try{card.focus({preventScroll:true})}catch(e){}}else window.scrollTo(0,0)}
+function home(){SFX.tap();if(inGame){history.back()}else leave()}
 document.querySelectorAll(".lvl").forEach(function(b){b.onclick=function(){ac();SFX.tap();start(+b.getAttribute("data-level"))}});
 $("backBtn").onclick=home;render();
 })();
