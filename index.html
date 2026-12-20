@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4B2FB6">
+<title>Pibbo Filipino reading</title>
+<style>
+@font-face{font-family:"Nunito";src:url("fonts/Nunito.ttf") format("truetype");font-weight:200 1000;font-display:swap}
+@font-face{font-family:"Lexend";src:url("fonts/Lexend.ttf") format("truetype");font-weight:100 900;font-display:swap}
+:root{--violet:#4B2FB6;--coral:#FF6A4D;--coral-deep:#C7381F;--mint:#2FC497;--mint-deep:#167A5E;--sky-deep:#1F6FA3;--lilac:#C3B5FF;--peach:#FFB38A;--butter:#FFE08A;--ink:#1F1A3D;--slate:#5A5677;--line:#DDD8EE;--mist:#F1EEFB;--paper:#FFFBF5;--white:#FFFFFF;--bg:#F1EEFB;--on-bg:#1F1A3D;--on-bg-soft:#5A5677;--head:#4B2FB6;--hfont:"Nunito","Arial Rounded MT Bold","Segoe UI",Arial,sans-serif;--bfont:"Lexend","Segoe UI",Verdana,Arial,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1F1A3D;--on-bg:#FFFFFF;--on-bg-soft:#C3B5FF;--head:#FFFFFF}}
+:root[data-theme="dark"]{--bg:#1F1A3D;--on-bg:#FFFFFF;--on-bg-soft:#C3B5FF;--head:#FFFFFF}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--on-bg);font-family:var(--bfont);font-weight:400;line-height:1.5;-webkit-tap-highlight-color:transparent;padding-bottom:env(safe-area-inset-bottom)}
+button{touch-action:manipulation}
+</style>
+</head>
+<body>
+<header>
+  <div style="background:#4B2FB6;color:#FFFFFF;padding:calc(18px + env(safe-area-inset-top)) 16px 30px;border-radius:0 0 32px 32px">
+    <div style="max-width:960px;margin:0 auto">
+      <img src="assets/wordmark-reversed.svg" alt="Pibbo" width="132" height="57" style="display:block;width:132px;height:auto;margin:6px 0 18px">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px">
+        <div style="min-width:0">
+          <div style="font-family:'Lexend','Segoe UI',Verdana,sans-serif;font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#C3B5FF">Filipino reading · Kinder to Grade 2</div>
+          <h1 style="font-family:'Nunito','Arial Rounded MT Bold','Segoe UI',Arial,sans-serif;font-weight:900;font-size:clamp(34px,7vw,52px);line-height:1.05;margin:6px 0 10px">Basa tayo!</h1>
+          <p style="font-family:'Lexend','Segoe UI',Verdana,sans-serif;font-weight:300;font-size:17px;margin:0;max-width:560px;color:#FFFFFF">Short, step-by-step reading practice in Filipino. Pick a level, try a few each day, and repeat until your child earns all three stars. Pibby is here to help when your child gets stuck.</p>
+        </div>
+        <img src="assets/pibby-happy.svg" alt="" width="96" height="138" style="flex:none;width:clamp(72px,14vw,110px);height:auto;background:#FFFFFF;border-radius:28px;padding:10px 12px 6px">
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.wrap{max-width:960px;margin:0 auto;padding:22px 16px 8px}
+.stage{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:26px 0 12px}
+.stage h2{font-family:var(--hfont);font-weight:800;font-size:24px;line-height:1.15;margin:0;color:var(--head)}
+.tag{font-family:var(--bfont);font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:999px;color:#1F1A3D}
+.tag.ll{background:var(--peach)}.tag.ep{background:var(--mint)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.lvl{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;font:inherit;color:#1F1A3D;background:#FFFFFF;border:2px solid var(--line);border-left-width:8px;border-radius:24px;padding:16px 18px;cursor:pointer;min-height:132px;transition:transform .12s,border-color .12s,box-shadow .12s}
+.lvl.ll{border-left-color:var(--peach)}.lvl.ep{border-left-color:var(--mint)}
+.lvl:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+@media (hover:hover){.lvl:hover{transform:translateY(-2px);border-color:var(--violet);box-shadow:0 6px 18px rgba(75,47,182,.12)}}
+.lvl:active{transform:scale(.98)}
+.lvl .num{font-family:var(--bfont);font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--slate)}
+.lvl .name{font-family:var(--hfont);font-weight:800;font-size:21px;line-height:1.2;color:var(--violet)}
+.lvl .desc{font-size:15px;font-weight:300;color:var(--slate)}
+.lvl .stars{margin-top:auto;padding-top:8px;display:flex;align-items:center;gap:8px;font-size:22px;letter-spacing:2px;color:var(--violet)}
+.lvl .stars small{font-family:var(--bfont);font-size:13px;letter-spacing:0;color:var(--slate)}
+.howto{margin-top:22px;background:#FFFFFF;color:#1F1A3D;border-radius:24px;padding:18px;display:grid;gap:10px}
+.howto h3{font-family:var(--hfont);font-weight:800;font-size:19px;margin:0;color:var(--violet)}
+.howto ul{margin:0;padding-left:20px;font-weight:300;font-size:16px}
+.howto li{margin:4px 0}
+</style>
+<section id="home">
+<div class="wrap">
+  <div class="stage"><span class="tag ll">Little Learners · Kinder</span><h2>Mga titik at tunog</h2></div>
+  <div class="grid">
+    <button class="lvl ll" data-level="0" type="button"><span class="num">Antas 1</span><span class="name">Mga patinig</span><span class="desc">A, E, I, O, U. Find the first sound of each picture.</span><span class="stars"><span data-stars="0">☆☆☆</span></span></button>
+    <button class="lvl ll" data-level="1" type="button"><span class="num">Antas 2</span><span class="name">Unang titik</span><span class="desc">Pick the letter that starts the word, like P for pusa.</span><span class="stars"><span data-stars="1">☆☆☆</span></span></button>
+    <button class="lvl ll" data-level="2" type="button"><span class="num">Antas 3</span><span class="name">Unang pantig</span><span class="desc">Complete the word with the right syllable: lo + bo.</span><span class="stars"><span data-stars="2">☆☆☆</span></span></button>
+  </div>
+  <div class="stage"><span class="tag ep">Early Primary · Grade 1</span><h2>Mga salita at parirala</h2></div>
+  <div class="grid">
+    <button class="lvl ep" data-level="3" type="button"><span class="num">Antas 4</span><span class="name">Buuin ang salita</span><span class="desc">Tap the syllables in order to build the word.</span><span class="stars"><span data-stars="3">☆☆☆</span></span></button>
+    <button class="lvl ep" data-level="4" type="button"><span class="num">Antas 5</span><span class="name">Basahin at piliin</span><span class="desc">Read the word, then pick the matching picture.</span><span class="stars"><span data-stars="4">☆☆☆</span></span></button>
+    <button class="lvl ep" data-level="5" type="button"><span class="num">Antas 6</span><span class="name">Mga parirala</span><span class="desc">Read short phrases with colours and numbers.</span><span class="stars"><span data-stars="5">☆☆☆</span></span></button>
+  </div>
+  <div class="stage"><span class="tag ep">Early Primary · Grade 2</span><h2>Pangungusap at kuwento</h2></div>
+  <div class="grid">
+    <button class="lvl ep" data-level="6" type="button"><span class="num">Antas 7</span><span class="name">Mga pangungusap</span><span class="desc">Read a sentence, then answer Tama o Mali or pick the picture.</span><span class="stars"><span data-stars="6">☆☆☆</span></span></button>
+    <button class="lvl ep" data-level="7" type="button"><span class="num">Antas 8</span><span class="name">Maikling kuwento</span><span class="desc">Read a short story and answer Sino, Ano, Saan, Kailan.</span><span class="stars"><span data-stars="7">☆☆☆</span></span></button>
+  </div>
+  <div class="howto">
+    <h3>How it works for parents</h3>
+    <ul>
+      <li>Each round has about 10 items, so it fits in a few minutes.</li>
+      <li>When your child is stuck, tap <b>Tulong ni Pibby</b>. Pibby gives a small hint, then a bigger one if needed.</li>
+      <li>Stars count answers your child got on their own, first try. Three stars means the level is mastered.</li>
+      <li>No names, no sign-ups. Progress stays on this device.</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<style>
+.save{max-width:960px;margin:0 auto;padding:16px 16px 40px}
+.save .box{background:#FFFFFF;color:#1F1A3D;border:2px dashed var(--lilac);border-radius:24px;padding:18px}
+.save h2{font-family:var(--hfont);font-weight:800;font-size:21px;margin:0 0 6px;color:var(--violet)}
+.save p{margin:6px 0;font-size:16px;font-weight:300;color:var(--slate)}
+.code{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:20px;font-weight:700;letter-spacing:.06em;background:var(--mist);padding:8px 14px;border-radius:12px;color:#1F1A3D}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.btn{font-family:var(--bfont);font-weight:500;font-size:16px;border:none;border-radius:999px;padding:12px 22px;cursor:pointer;background:var(--violet);color:#FFFFFF;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:active{transform:scale(.97)}
+.btn.outline{background:#FFFFFF;color:var(--violet);border:2px solid var(--violet)}
+.btn.coral{background:var(--coral);color:#1F1A3D}
+.btn:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.inp{font-family:var(--bfont);font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:#FFFFFF;color:#1F1A3D;min-width:0;flex:1 1 200px;text-transform:uppercase;min-height:48px}
+.msg{font-size:15px;font-weight:500;margin-top:8px;min-height:1.2em;color:var(--mint-deep)}
+footer.foot{max-width:960px;margin:0 auto;padding:0 16px 32px;font-size:14px;font-weight:300;color:var(--on-bg-soft);text-align:left}
+footer.foot b{font-family:var(--hfont);font-weight:800;color:var(--head)}
+</style>
+<section id="save" class="save">
+  <div class="box">
+    <h2>Saved progress, no names needed</h2>
+    <p>Stars save on this device. To continue on another phone or tablet, copy this progress code and enter it there.</p>
+    <div class="row"><span class="code" id="myCode">PIBBO-00000000</span><button class="btn outline" id="copyBtn" type="button">Copy code</button></div>
+    <div class="row"><input class="inp" id="codeIn" placeholder="Enter a progress code" aria-label="Progress code" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn" id="loadBtn" type="button">Load</button><button class="btn outline" id="resetBtn" type="button">Start over</button></div>
+    <div class="msg" id="saveMsg" role="status"></div>
+  </div>
+</section>
+<footer class="foot" id="foot"><b>Lessons that listen.</b> Practice by Pibbo, for children up to Grade 6.</footer>
+
+<style>
+#game{display:none;max-width:1040px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 14px 32px;min-height:100vh;min-height:100dvh}
+.top{display:flex;align-items:center;gap:10px}
+.iconbtn{font-family:var(--bfont);font-weight:500;font-size:15px;border:2px solid var(--line);background:#FFFFFF;color:var(--violet);border-radius:999px;min-height:48px;min-width:48px;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.bar{flex:1;height:14px;background:#FFFFFF;border:2px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--mint);border-radius:999px;transition:width .35s}
+.count{font-weight:500;font-size:15px;color:var(--on-bg-soft);min-width:48px;text-align:right}
+.lmeta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 2px 10px}
+.lmeta .t{font-family:var(--hfont);font-weight:800;font-size:20px;color:var(--head)}
+.qcard{background:#FFFFFF;color:#1F1A3D;border-radius:28px;padding:18px;box-shadow:0 4px 0 var(--line)}
+.qgrid{display:grid;gap:16px}
+@media (min-width:820px) and (orientation:landscape){.qgrid{grid-template-columns:1.1fr 1fr;align-items:center}}
+@media (min-width:700px){.qcard{padding:26px}}
+.prompt{text-align:center}
+.pic{font-size:clamp(76px,18vw,120px);line-height:1.1;margin:2px 0}
+.word{font-family:var(--bfont);font-size:clamp(34px,8vw,52px);font-weight:500;letter-spacing:.04em;margin:4px 0;color:#1F1A3D}
+.word .blank{display:inline-block;min-width:1.2em;border-bottom:5px solid var(--violet);color:var(--violet)}
+.passage{text-align:left;font-size:clamp(19px,2.6vw,23px);line-height:1.75;background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:14px 18px;margin:8px 0 4px}
+.passage mark{background:var(--butter);color:#1F1A3D;border-radius:6px;padding:0 3px}
+.stitle{font-family:var(--hfont);font-weight:800;font-size:22px;color:var(--violet);margin:0 0 2px;text-align:left}
+.sent{font-size:clamp(23px,4.4vw,32px);font-weight:400;line-height:1.4;margin:10px 0}
+.q{font-family:var(--hfont);font-size:clamp(20px,3.4vw,24px);font-weight:800;color:var(--violet);margin:12px 0 4px}
+.speak{display:none;margin:6px auto 0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));gap:12px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{position:relative;font-family:var(--bfont);font-size:clamp(28px,6vw,36px);font-weight:500;min-height:84px;border-radius:22px;border:3px solid var(--line);background:#FFFFFF;color:#1F1A3D;cursor:pointer;padding:10px;transition:transform .1s,border-color .1s,background .15s}
+.opt.small{font-size:clamp(19px,3.4vw,23px);font-weight:400}
+.opt.picopt{font-size:clamp(44px,10vw,60px);line-height:1.15}
+@media (hover:hover){.opt:hover:not(:disabled){border-color:var(--violet)}}
+.opt:active:not(:disabled){transform:scale(.96)}
+.opt:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.opt.right{background:#E3F8F1;border-color:var(--mint-deep)}
+.opt.right::after{content:"✓";position:absolute;top:6px;right:10px;font-size:20px;font-weight:700;color:var(--mint-deep)}
+.opt.wrong{border-color:var(--coral-deep);background:var(--paper);opacity:.55}
+.opt.wrong::after{content:"✕";position:absolute;top:6px;right:10px;font-size:18px;font-weight:700;color:var(--coral-deep)}
+.opt.faded{opacity:.25}
+.opt.glow{border-color:var(--violet);box-shadow:0 0 0 4px var(--lilac);animation:pulse 1s ease-in-out infinite}
+.shake{animation:shake .35s}
+.built{min-height:66px;font-size:clamp(32px,7vw,46px);font-weight:500;letter-spacing:.05em;margin:6px 0;color:var(--mint-deep)}
+.helper{display:flex;align-items:flex-end;gap:12px;margin-top:16px;padding-top:14px;border-top:2px dashed var(--line)}
+.helper img{flex:none;width:clamp(58px,11vw,76px);height:auto;transition:transform .25s}
+.helper img.bounce{animation:hop .5s}
+.helper .side{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.tip{display:none;position:relative;background:var(--mist);border-radius:20px 20px 20px 6px;padding:12px 14px;font-size:clamp(17px,2.6vw,19px);line-height:1.45;color:#1F1A3D;max-width:560px}
+.tip b{font-family:var(--hfont);font-weight:800;color:var(--violet)}
+.fb{font-family:var(--hfont);font-size:clamp(20px,3.6vw,24px);font-weight:800;min-height:1.3em}
+.fb.ok{color:var(--mint-deep)}.fb.no{color:var(--coral-deep)}
+.nextbtn{display:none}
+.end{text-align:center;display:grid;justify-items:center;gap:6px}
+.end img{width:clamp(110px,26vw,150px);height:auto}
+.bigstars{font-size:clamp(48px,12vw,64px);letter-spacing:8px;color:var(--violet);min-height:1.2em}
+.bigstars span{display:inline-block;transform:scale(0);animation:pop .35s forwards}
+.end h2{font-family:var(--hfont);font-weight:900;font-size:clamp(28px,6vw,40px);line-height:1.1;margin:4px 0;color:var(--violet)}
+.end p{margin:0;font-size:18px;color:var(--slate)}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(195,181,255,.55)}}
+@keyframes hop{40%{transform:translateY(-12px)}}
+@keyframes pop{70%{transform:scale(1.25)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bigstars span{transform:none}}
+</style>
+<section id="game" aria-live="polite">
+  <div class="top">
+    <button class="iconbtn" id="backBtn" type="button" aria-label="Back to levels">← Antas</button>
+    <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+    <span class="count" id="count">1/10</span>
+    <button class="iconbtn" id="soundBtn" type="button" aria-pressed="true" aria-label="Sound on">🔊</button>
+  </div>
+  <div class="lmeta"><span class="tag" id="ltag">Little Learners</span><span class="t" id="ltitle"></span></div>
+  <div id="stage"></div>
+</section>
+
+<script>
+(function(){
+var VOWELS=[["🐍","ahas"],["🐶","aso"],["☀️","araw"],["🐘","elepante"],["✈️","eroplano"],["🐦","ibon"],["🐟","isda"],["🥚","itlog"],["🐻","oso"],["🕐","orasan"],["🐒","unggoy"],["🍇","ubas"],["🌧️","ulan"]];
+var FIRST=[["🐱","pusa","P"],["🍌","saging","S"],["🏠","bahay","B"],["🐔","manok","M"],["🥭","mangga","M"],["🐭","daga","D"],["🐐","kambing","K"],["🎈","lobo","L"],["🐢","pagong","P"],["🕷️","gagamba","G"],["🌊","dagat","D"],["🍬","kendi","K"],["🐸","palaka","P"],["🦷","ngipin","NG"],["🍞","tinapay","T"],["🦐","hipon","H"],["🧹","walis","W"],["🦁","leon","L"],["🥥","niyog","N"],["🐝","bubuyog","B"],["🌽","mais","M"],["🐌","suso","S"],["🎸","gitara","G"],["🦗","tipaklong","T"],["🪁","saranggola","S"],["🦶","paa","P"]];
+var LETTERS=["A","B","K","D","E","G","H","I","L","M","N","NG","O","P","R","S","T","U","W","Y"];
+var PANTIG=[["🎈",["lo","bo"]],["🐮",["ba","ka"]],["🐭",["da","ga"]],["🐱",["pu","sa"]],["👁️",["ma","ta"]],["⚽",["bo","la"]],["🛏️",["ka","ma"]],["☕",["ta","sa"]],["🔑",["su","si"]],["🥫",["la","ta"]],["❤️",["pu","so"]],["🦶",["pa","a"]],["🦆",["bi","be"]],["🌶️",["si","li"]],["👧",["ba","ta"]],["📄",["pa","pel"]],["🧹",["wa","lis"]]];
+var SYL=["ba","bi","bo","bu","ka","ki","ko","ku","da","di","ga","la","li","lo","lu","ma","mi","mo","mu","na","pa","pi","po","pu","sa","si","so","su","ta","ti","to","wa","ya"];
+var BUILD=[["🐮",["ba","ka"]],["🎈",["lo","bo"]],["🐱",["pu","sa"]],["🍌",["sa","ging"]],["🐔",["ma","nok"]],["🐢",["pa","gong"]],["🌙",["bu","wan"]],["🌶️",["si","li"]],["🏠",["ba","hay"]],["🥥",["ni","yog"]],["🍉",["pak","wan"]],["👟",["sa","pa","tos"]],["🐸",["pa","la","ka"]],["🍞",["ti","na","pay"]],["🐝",["bu","bu","yog"]],["🦋",["pa","ru","pa","ro"]]];
+var READ=[["aso","🐶"],["pusa","🐱"],["isda","🐟"],["ibon","🐦"],["bahay","🏠"],["buwan","🌙"],["bituin","⭐"],["saging","🍌"],["manok","🐔"],["baka","🐮"],["lobo","🎈"],["bola","⚽"],["puno","🌳"],["araw","☀️"],["ulan","🌧️"],["mais","🌽"],["susi","🔑"],["aklat","📚"],["kotse","🚗"],["bulaklak","🌸"],["unggoy","🐒"],["pagong","🐢"],["palaka","🐸"],["itlog","🥚"]];
+var PHRASE=[["pulang puso","❤️",["💛","💙"]],["dilaw na puso","💛",["❤️","💚"]],["asul na puso","💙",["💜","❤️"]],["berdeng puso","💚",["💙","💛"]],["isang bola","⚽",["⚽⚽","⚽⚽⚽"]],["dalawang pusa","🐱🐱",["🐱","🐱🐱🐱"]],["tatlong isda","🐟🐟🐟",["🐟🐟","🐟"]],["apat na bituin","⭐⭐⭐⭐",["⭐⭐⭐","⭐⭐"]],["limang saging","🍌🍌🍌🍌🍌",["🍌🍌🍌","🍌🍌🍌🍌"]],["pulang mansanas","🍎",["🍏","🍊"]],["berdeng mansanas","🍏",["🍎","🍋"]],["dalawang ibon","🐦🐦",["🐦","🐦🐦🐦"]],["isang buwan","🌙",["🌙🌙","⭐"]],["tatlong lobo","🎈🎈🎈",["🎈","🎈🎈"]]];
+var SENT_PIC=[["Lumalangoy ang bata sa dagat.","🏊",["🚴","🛌"]],["Nagbibisikleta si Ben.","🚴",["🏊","🏃"]],["Tumatakbo ang bata sa parke.","🏃",["🛌","🏊"]],["Natutulog na si Ana.","🛌",["🏃","💃"]],["Sumasayaw ang batang babae.","💃",["🚴","🛌"]],["Nagbabasa ng aklat si Lito.","📖",["⚽","🎸"]],["Naglalaro sila ng bola.","⚽",["📖","🛌"]],["Tumatahol ang aso.","🐶",["🐱","🐦"]],["Lumilipad ang ibon.","🐦",["🐟","🐢"]]];
+var SENT_TF=[["Ang isda ay nakatira sa tubig.",true],["Ang pusa ay may pakpak.",false],["Matamis ang asukal.",true],["Lumilipad ang aso.",false],["Malamig ang yelo.",true],["Kulay asul ang saging.",false],["Lumalabas ang araw sa umaga.",true],["Kumakain ng bato ang baka.",false]];
+var STORIES=[
+ {t:"Si Lito at ang Bola",p:"May bola si Lito. Pula ang bola niya. Naglaro siya sa parke kasama si Ana. Sinipa ni Ana ang bola. Gumulong ito sa ilalim ng puno. Kinuha ito ni Lito. Masaya silang naglaro hanggang hapon.",
+  q:[["Ano ang kulay ng bola ni Lito?","pula",["asul","dilaw"]],["Saan sila naglaro?","sa parke",["sa bahay","sa paaralan"]],["Sino ang sumipa ng bola?","si Ana",["si Lito","si Nanay"]],["Saan gumulong ang bola?","sa ilalim ng puno",["sa ilog","sa bubong"]]]},
+ {t:"Ang Hardin ni Lola",p:"Maagang gumising si Lola Rosa. Diniligan niya ang mga halaman sa hardin. May mga kamatis at sili sa hardin. Tumulong ang apo niyang si Mila. Pumitas sila ng hinog na kamatis. Nagluto si Lola ng masarap na ulam.",
+  q:[["Sino ang maagang gumising?","si Lola Rosa",["si Mila","si Tatay"]],["Ano ang ginawa ni Lola sa mga halaman?","diniligan",["binunot","pininturahan"]],["Sino ang tumulong kay Lola?","si Mila",["si Ben","si Ana"]],["Ano ang pinitas nila?","kamatis",["mangga","saging"]]]},
+ {t:"Ulan sa Hapon",p:"Biglang umulan isang hapon. Nabasa ang sapatos ni Ben. Pag-uwi niya, binigyan siya ni Nanay ng tuwalya. Uminom siya ng mainit na tsokolate. Nanood sila ng ulan mula sa bintana.",
+  q:[["Kailan umulan?","sa hapon",["sa umaga","sa gabi"]],["Ano ang nabasa ni Ben?","sapatos",["aklat","damit"]],["Ano ang ibinigay ni Nanay?","tuwalya",["payong","tinapay"]],["Ano ang ininom ni Ben?","mainit na tsokolate",["malamig na tubig","gatas"]]]}
+];
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function others(pool,ans,n){return sh(pool.filter(function(x){return x!==ans})).slice(0,n)}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function syllab(w){return w.match(/(ng|[^aeiou])?[aeiou](ng(?![aeiou])|[^aeiou](?![aeiou]))?/g)||[w]}
+var T_SOUND="Sabihin nang malakas at dahan-dahan ang pangalan ng larawan. Ano ang unang tunog na naririnig mo?";
+var T_PANTIG="Sabihin nang dahan-dahan ang pangalan ng larawan. Ano ang unang pantig? Pumalakpak sa bawat pantig!";
+var GEN=[
+ function(){return sh(VOWELS).slice(0,10).map(function(v){return {kind:"choice",pic:v[0],word:v[1],cut:1,q:"Anong patinig ang simula?",ans:v[1][0].toUpperCase(),opts:["A","E","I","O","U"],keep:true,tip:T_SOUND}})},
+ function(){return sh(FIRST).slice(0,10).map(function(v){return {kind:"choice",pic:v[0],word:v[1],cut:v[2].length,q:"Anong titik ang simula?",ans:v[2],opts:[v[2]].concat(others(LETTERS,v[2],2)),tip:T_SOUND}})},
+ function(){return sh(PANTIG).slice(0,10).map(function(v){var s=v[1][0];return {kind:"choice",pic:v[0],word:v[1].join(""),cut:s.length,q:"Anong pantig ang simula?",ans:s,opts:[s].concat(others(SYL,s,2)),lower:true,tip:T_PANTIG}})},
+ function(){return sh(BUILD).slice(0,10).map(function(v){return {kind:"build",pic:v[0],syl:v[1],tip:"Sabihin ang larawan nang papantig. Hanapin muna ang unang pantig."}})},
+ function(){return sh(READ).slice(0,10).map(function(v){return {kind:"choice",text:v[0],q:"Alin ang larawan?",ans:v[1],opts:[v[1]].concat(others(READ.map(function(r){return r[1]}),v[1],2)),pics:true,tip:"Basahin nang papantig: <b>"+syllab(v[0]).join(" · ")+"</b>. Ngayon, pagdugtungin!"}})},
+ function(){return sh(PHRASE).slice(0,10).map(function(v){return {kind:"choice",text:v[0],q:"Alin ang tamang larawan?",ans:v[1],opts:[v[1]].concat(v[2]),pics:true,tip:"Hanapin muna ang salitang nagsasabi ng <b>kulay</b> o <b>bilang</b>. Iyan ang susi!"}})},
+ function(){var a=sh(SENT_PIC).slice(0,6).map(function(v){return {kind:"choice",sent:v[0],q:"Alin ang larawan?",ans:v[1],opts:[v[1]].concat(v[2]),pics:true,tip:"Hanapin ang salitang nagsasabi ng <b>ginagawa</b>. Ano ang nangyayari?"}});
+  var b=sh(SENT_TF).slice(0,4).map(function(v){return {kind:"choice",sent:v[0],q:"Tama o mali?",ans:v[1]?"Tama":"Mali",opts:["Tama","Mali"],keep:true,small:true,noelim:true,tip:"Basahin ulit nang dahan-dahan. Nangyayari ba ito sa totoong buhay?"}});return sh(a.concat(b))},
+ function(){var s=STORIES[Math.floor(Math.random()*STORIES.length)];return s.q.map(function(v){return {kind:"choice",story:s,q:v[0],ans:v[1],opts:[v[1]].concat(v[2]),small:true,tip:"Balikan ang kuwento. Nakaguhit na ang pangungusap na may sagot."}})}
+];
+var LV=[["Antas 1 · Mga patinig","ll"],["Antas 2 · Unang titik","ll"],["Antas 3 · Unang pantig","ll"],["Antas 4 · Buuin ang salita","ep"],["Antas 5 · Basahin at piliin","ep"],["Antas 6 · Mga parirala","ep"],["Antas 7 · Mga pangungusap","ep"],["Antas 8 · Maikling kuwento","ep"]];
+var STAGE={ll:"Little Learners · Kinder",ep:"Early Primary"};
+var PRAISE=["Tama! Ang galing mo.","Tama! Kaya mo pala!","Tama! Magaling ang pagbasa mo.","Tama! Tuloy lang!","Tama! Isa pang hakbang!"];
+var ALMOST=["Malapit na! Subukan ulit.","Muntik na! Tingnan natin ulit.","Ayos lang. Subukan ang iba!"];
+var POSE={curious:"assets/pibby-curious.svg",happy:"assets/pibby-happy.svg",trying:"assets/pibby-trying.svg",proud:"assets/pibby-proud.svg",wow:"assets/pibby-wow.svg"};
+for(var k in POSE){var im=new Image();im.src=POSE[k]}
+var $=function(id){return document.getElementById(id)};
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+
+/* sound effects (made in the browser, no files) */
+var actx=null,soundOn=store("pibbo-sound")!=="off";
+function ac(){if(!soundOn)return null;try{if(!actx){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;actx=new C()}if(actx.state==="suspended")actx.resume();return actx}catch(e){return null}}
+function tone(f,at,dur,type,vol){var c=ac();if(!c)return;var t=c.currentTime+(at||0),o=c.createOscillator(),g=c.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.16,t+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+0.05)}
+var SFX={
+ tap:function(){tone(700,0,.07,"triangle",.07)},
+ right:function(){tone(784,0,.14,"sine",.16);tone(1047,.1,.22,"sine",.16);tone(1319,.2,.28,"sine",.1)},
+ almost:function(){tone(392,0,.16,"triangle",.12);tone(330,.13,.22,"triangle",.1)},
+ hint:function(){tone(988,0,.1,"sine",.1);tone(1319,.09,.16,"sine",.09)},
+ place:function(n){tone(523+n*110,0,.12,"triangle",.12)},
+ star:function(i){tone(880+i*220,0,.2,"sine",.15)},
+ finish:function(){[523,659,784,1047].forEach(function(f,i){tone(f,i*.12,.3,"triangle",.13)})}
+};
+function setSoundUI(){var b=$("soundBtn");b.textContent=soundOn?"🔊":"🔇";b.setAttribute("aria-pressed",soundOn?"true":"false");b.setAttribute("aria-label",soundOn?"Sound on":"Sound off")}
+$("soundBtn").onclick=function(){soundOn=!soundOn;store("pibbo-sound",soundOn?"on":"off");setSoundUI();if(soundOn)SFX.tap();else if("speechSynthesis" in window)speechSynthesis.cancel()};
+setSoundUI();
+
+/* read-aloud, only where the device has a Filipino voice */
+var voice=null;
+function findVoice(){if(!("speechSynthesis" in window))return;var vs=speechSynthesis.getVoices();for(var i=0;i<vs.length;i++){var l=(vs[i].lang||"").toLowerCase().replace("_","-");if(l.indexOf("fil")===0||l.indexOf("tl")===0){voice=vs[i];return}}}
+if("speechSynthesis" in window){findVoice();if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",findVoice)}
+function say(t){if(!voice||!soundOn)return;try{var u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+/* progress */
+var KEY="pibbo-basa-tayo-v1",stars=[0,0,0,0,0,0,0,0];
+var raw=store(KEY);if(raw&&/^[0-3]{8}$/.test(raw))stars=raw.split("").map(Number);
+function starStr(n){return "★★★".slice(0,n)+"☆☆☆".slice(0,3-n)}
+function render(){document.querySelectorAll("[data-stars]").forEach(function(el){var n=stars[+el.getAttribute("data-stars")];el.textContent=starStr(n);el.setAttribute("aria-label",n+" of 3 stars")});$("myCode").textContent="PIBBO-"+stars.join("")}
+function save(){store(KEY,stars.join(""));render()}
+var msg=$("saveMsg");
+$("copyBtn").onclick=function(){SFX.tap();var c=$("myCode").textContent;function manual(){msg.textContent="Please copy this code by hand: "+c}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(c).then(function(){msg.textContent="Code copied. Keep it somewhere safe."},manual)}else manual()};
+$("loadBtn").onclick=function(){SFX.tap();var v=$("codeIn").value.trim().toUpperCase().replace(/\s/g,"");var m=v.match(/^(?:PIBBO-?)?([0-3]{8})$/);if(!m){msg.textContent="That code doesn't look right. It looks like PIBBO-31200000.";return}stars=m[1].split("").map(Number);save();msg.textContent="Progress loaded. Welcome back!";$("codeIn").value=""};
+$("resetBtn").onclick=function(){if(confirm("Clear all stars on this device?")){stars=[0,0,0,0,0,0,0,0];save();msg.textContent="Progress cleared."}};
+
+/* game */
+var cur=-1,items=[],idx=0,solo=0,helped=false,hintStep=0,pib=null;
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function txt(tag,cls,t){var e=document.createElement(tag);if(cls)e.className=cls;e.textContent=t;return e}
+function show(game){$("home").style.display=game?"none":"";$("save").style.display=game?"none":"";$("foot").style.display=game?"none":"";$("game").style.display=game?"block":"none";window.scrollTo(0,0)}
+function pose(p){if(!pib)return;pib.src=POSE[p];pib.classList.remove("bounce");void pib.offsetWidth;pib.classList.add("bounce")}
+function start(l){cur=l;items=GEN[l]();idx=0;solo=0;$("ltitle").textContent=LV[l][0];var tg=$("ltag");tg.className="tag "+LV[l][1];tg.textContent=l<3?STAGE.ll:STAGE.ep+(l<6?" · Grade 1":" · Grade 2");show(true);next()}
+function next(){helped=false;hintStep=0;var it=items[idx];
+ $("count").textContent=(idx+1)+"/"+items.length;$("barFill").style.width=(idx/items.length*100)+"%";
+ var st=$("stage");st.innerHTML="";var c=el("div","qcard");st.appendChild(c);var g=el("div","qgrid");c.appendChild(g);
+ var p=el("div","prompt");g.appendChild(p);var a=el("div","answers");g.appendChild(a);
+ if(it.story){p.appendChild(txt("div","stitle",it.story.t));var ps=el("div","passage");ps.textContent=it.story.p;p.appendChild(ps);it._ps=ps}
+ if(it.pic)p.appendChild(txt("div","pic",it.pic));
+ if(it.kind==="choice"&&it.word){var w=el("div","word");var b=txt("span","blank","\u00a0");w.appendChild(b);w.appendChild(document.createTextNode(it.word.slice(it.cut)));p.appendChild(w);it._blank=b}
+ if(it.text)p.appendChild(txt("div","word",it.text));
+ if(it.sent)p.appendChild(txt("div","sent",it.sent));
+ var spk=it.word||it.text||it.sent||(it.syl?it.syl.join(""):"")||"";
+ if(voice&&spk){var sp=el("button","btn outline speak","🔈 Pakinggan");sp.type="button";sp.style.display="inline-flex";sp.onclick=function(){say(spk)};p.appendChild(sp)}
+ var fb=el("div","fb");fb.setAttribute("role","status");
+ if(it.kind==="build"){a.appendChild(txt("div","q","Buuin ang salita"));var bt=txt("div","built","\u00a0");a.appendChild(bt);var o=el("div","opts");a.appendChild(o);it._got=0;it._o=o;
+  sh(it.syl.map(function(s,i){return {s:s,i:i}})).forEach(function(t){var bb=txt("button","opt small",t.s);bb.type="button";bb._s=t.s;bb.onclick=function(){if(bb.disabled)return;
+   if(it.syl[it._got]===t.s){bb.disabled=true;bb.classList.remove("glow");bb.classList.add("right");SFX.place(it._got);it._got++;bt.textContent=it.syl.slice(0,it._got).join("");if(it._got===it.syl.length)done(c,fb)}
+   else{helped=true;SFX.almost();bb.classList.remove("shake");void bb.offsetWidth;bb.classList.add("shake");say1(fb,false);pose("trying");autoTip(c)}};o.appendChild(bb)})}
+ else{a.appendChild(txt("div","q",it.q));var o2=el("div","opts"+(it.opts.length===2?" two":""));a.appendChild(o2);it._o=o2;var opts=it.keep?it.opts:sh(it.opts);
+  opts.forEach(function(op){var bb=txt("button","opt"+(it.pics?" picopt":"")+(it.small?" small":""),op);bb.type="button";bb._v=op;bb.onclick=function(){if(bb.disabled)return;
+   if(op===it.ans){bb.classList.add("right");o2.querySelectorAll("button").forEach(function(x){x.disabled=true});if(it._blank)it._blank.textContent=it.lower?op:cap(op.toLowerCase());done(c,fb)}
+   else{helped=true;bb.disabled=true;bb.classList.add("wrong");SFX.almost();say1(fb,false);pose("trying");autoTip(c)}};o2.appendChild(bb)})}
+ a.appendChild(fb);
+ var h=el("div","helper");pib=document.createElement("img");pib.src=POSE.curious;pib.alt="Pibby";pib.width=76;pib.height=109;h.appendChild(pib);
+ var side=el("div","side");var tip=el("div","tip");tip.setAttribute("role","status");side.appendChild(tip);
+ var hb=el("button","btn coral","🐰 Tulong ni Pibby");hb.type="button";hb.onclick=function(){giveHint(c)};side.appendChild(hb);
+ var nb=el("button","btn nextbtn",idx+1<items.length?"Susunod →":"Tingnan ang bituin ★");nb.type="button";nb.onclick=function(){SFX.tap();idx++;if(idx<items.length)next();else finish()};side.appendChild(nb);
+ h.appendChild(side);c.appendChild(h);c._tip=tip;c._hb=hb;c._nb=nb}
+function say1(fb,ok){fb.className="fb "+(ok?"ok":"no");var arr=ok?PRAISE:ALMOST;fb.textContent=(ok?"✓ ":"")+arr[Math.floor(Math.random()*arr.length)]}
+function autoTip(c){if(hintStep===0)giveHint(c,true)}
+function giveHint(c,auto){var it=items[idx];helped=true;hintStep++;SFX.hint();pose("curious");var tip=c._tip;tip.style.display="block";
+ if(hintStep===1){tip.innerHTML="<b>Tip ni Pibby:</b> "+it.tip;if(it.word)say(it.word);
+  if(it.story&&it._ps){var sents=it.story.p.match(/[^.]+\./g)||[it.story.p];var key=it.ans.replace(/^(si|sa) /,"").toLowerCase();var html="";sents.forEach(function(s){var safe=s.replace(/&/g,"&amp;").replace(/</g,"&lt;");html+=s.toLowerCase().indexOf(key)>=0?"<mark>"+safe+"</mark>":safe});it._ps.innerHTML=html}}
+ else{
+  if(it.kind==="build"){var btns=it._o.querySelectorAll("button");for(var i=0;i<btns.length;i++){if(!btns[i].disabled&&btns[i]._s===it.syl[it._got]){btns[i].classList.add("glow");break}}tip.innerHTML="<b>Tip ni Pibby:</b> Ito ang susunod na pantig. Kumikislap ito!"}
+  else if(!it.noelim){var wrong=[].filter.call(it._o.querySelectorAll("button"),function(b){return !b.disabled&&b._v!==it.ans});if(wrong.length>1){var w=wrong[Math.floor(Math.random()*wrong.length)];w.disabled=true;w.classList.add("faded");tip.innerHTML="<b>Tip ni Pibby:</b> Tinanggal ko ang isang maling sagot. Kaya mo 'yan!"}else tip.innerHTML="<b>Tip ni Pibby:</b> Isa na lang ang natitira. Ikaw na ang pumili!";}
+  else tip.innerHTML="<b>Tip ni Pibby:</b> Isipin mo ang nakita mo sa bahay o sa labas. Totoo ba ito?";
+  if(hintStep>=2)c._hb.style.display="none"}}
+function done(c,fb){if(!helped)solo++;SFX.right();say1(fb,true);pose("happy");var it=items[idx];if(it.word)setTimeout(function(){say(it.word)},350);
+ c._hb.style.display="none";c._nb.style.display="inline-flex";setTimeout(function(){try{c._nb.focus({preventScroll:false});c._nb.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}},50)}
+function finish(){$("barFill").style.width="100%";var tot=items.length,p=solo/tot,s=p>=1?3:p>=.8?2:p>=.6?1:0;var best=s>stars[cur];if(best){stars[cur]=s;save()}
+ var st=$("stage");st.innerHTML="";var c=el("div","qcard end");st.appendChild(c);
+ var im=document.createElement("img");im.src=s===3?POSE.wow:s>=1?POSE.proud:POSE.trying;im.alt="Pibby";c.appendChild(im);
+ var bs=el("div","bigstars");bs.setAttribute("aria-label",s+" of 3 stars");c.appendChild(bs);
+ for(var i=0;i<3;i++){(function(i){var sp=txt("span",null,i<s?"★":"☆");sp.style.animationDelay=(.25+i*.3)+"s";bs.appendChild(sp);if(i<s)setTimeout(function(){SFX.star(i)},250+i*300)})(i)}
+ setTimeout(function(){if(s>=1)SFX.finish()},250+s*300+100);
+ c.appendChild(txt("h2",null,s===3?"Kabisado mo na ito!":s>=1?"Magaling! Isa pang subok para sa 3 bituin.":"Kaya mo 'yan! Subukan natin ulit."));
+ c.appendChild(txt("p",null,"Sariling sagot sa unang subok: "+solo+" sa "+tot+(best?" · Bagong record!":"")));
+ var r=el("div","row");r.style.justifyContent="center";c.appendChild(r);
+ var a=txt("button","btn coral","Ulitin");a.type="button";a.onclick=function(){SFX.tap();start(cur)};r.appendChild(a);
+ if(cur<7){var b=txt("button","btn","Susunod na antas");b.type="button";b.onclick=function(){SFX.tap();start(cur+1)};r.appendChild(b)}
+ var h=txt("button","btn outline","Lahat ng antas");h.type="button";h.onclick=home;r.appendChild(h)}
+function home(){SFX.tap();if("speechSynthesis" in window)speechSynthesis.cancel();show(false);render()}
+document.querySelectorAll(".lvl").forEach(function(b){b.onclick=function(){ac();SFX.tap();start(+b.getAttribute("data-level"))}});
+$("backBtn").onclick=home;render();
+})();
+</script>
+</body>
+</html>
