@@ -40,7 +40,7 @@ button{touch-action:manipulation}
 .stage h2{font-family:var(--hfont);font-weight:800;font-size:24px;line-height:1.15;margin:0;color:var(--head)}
 .tag{font-family:var(--bfont);font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:999px;color:#1F1A3D}
 .tag.ll{background:var(--peach)}.tag.ep{background:var(--mint)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 .lvl{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;font:inherit;color:#1F1A3D;background:#FFFFFF;border:2px solid var(--line);border-left-width:8px;border-radius:24px;padding:16px 18px;cursor:pointer;min-height:132px;transition:transform .12s,border-color .12s,box-shadow .12s}
 .lvl.ll{border-left-color:var(--peach)}.lvl.ep{border-left-color:var(--mint)}
 .lvl:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
@@ -334,7 +334,8 @@ function finish(){$("barFill").style.width="100%";var tot=items.length,p=solo/to
  var a=txt("button","btn coral","Ulitin");a.type="button";a.onclick=function(){SFX.tap();start(cur)};r.appendChild(a);
  if(cur<7){var b=txt("button","btn","Susunod na antas");b.type="button";b.onclick=function(){SFX.tap();start(cur+1)};r.appendChild(b)}
  var h=txt("button","btn outline","Lahat ng antas");h.type="button";h.onclick=home;r.appendChild(h)}
-function leave(){if("speechSynthesis" in window)speechSynthesis.cancel();show(false);render();var card=document.querySelector('.lvl[data-level="'+cur+'"]');if(card){card.scrollIntoView({block:"center"});try{card.focus({preventScroll:true})}catch(e){}}else window.scrollTo(0,0)}
+function leave(){if("speechSynthesis" in window)speechSynthesis.cancel();show(false);render();var card=document.querySelector('.lvl[data-level="'+cur+'"]');function land(){if(card){card.scrollIntoView({block:"center"});try{card.focus({preventScroll:true})}catch(e){}}else window.scrollTo(0,0)}land();setTimeout(land,60)}
+try{history.scrollRestoration="manual"}catch(e){}
 function home(){SFX.tap();if(inGame){history.back()}else leave()}
 document.querySelectorAll(".lvl").forEach(function(b){b.onclick=function(){ac();SFX.tap();start(+b.getAttribute("data-level"))}});
 $("backBtn").onclick=home;render();
