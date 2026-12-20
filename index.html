@@ -270,7 +270,7 @@ $("resetBtn").onclick=function(){if(confirm("Clear all stars on this device?")){
 var cur=-1,items=[],idx=0,solo=0,helped=false,hintStep=0,pib=null;
 function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
 function txt(tag,cls,t){var e=document.createElement(tag);if(cls)e.className=cls;e.textContent=t;return e}
-function show(game){$("home").style.display=game?"none":"";$("save").style.display=game?"none":"";$("foot").style.display=game?"none":"";$("game").style.display=game?"block":"none";window.scrollTo(0,0)}
+function show(game){document.querySelector("header").style.display=game?"none":"";$("home").style.display=game?"none":"";$("save").style.display=game?"none":"";$("foot").style.display=game?"none":"";$("game").style.display=game?"block":"none";window.scrollTo(0,0)}
 function pose(p){if(!pib)return;pib.src=POSE[p];pib.classList.remove("bounce");void pib.offsetWidth;pib.classList.add("bounce")}
 function start(l){cur=l;items=GEN[l]();idx=0;solo=0;$("ltitle").textContent=LV[l][0];var tg=$("ltag");tg.className="tag "+LV[l][1];tg.textContent=l<3?STAGE.ll:STAGE.ep+(l<6?" · Grade 1":" · Grade 2");show(true);next()}
 function next(){helped=false;hintStep=0;var it=items[idx];
